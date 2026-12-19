@@ -24,3 +24,7 @@ export function isEvalBridgeToolCall(origin: object): boolean {
 export function isEvalBridgeToolCallable(tool: Pick<AgentTool, "name">): boolean {
 	return tool.name !== "checkpoint" && tool.name !== "rewind" && tool.name !== "yield";
 }
+
+export function isEvalOnlyTool(tool: object | undefined): boolean {
+	return tool !== undefined && "evalOnly" in tool && tool.evalOnly === true;
+}

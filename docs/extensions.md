@@ -1004,6 +1004,7 @@ Additional `ToolDefinition` fields include:
 
 - `hidden`, `defaultInactive`: opt out of automatic activation unless explicitly requested.
 - `loadMode`: `"discoverable"` for new tool names by default; known essential built-in names retain `"essential"` when re-registered without an explicit mode (see `tools/essential-tools.ts`). Explicit modes win.
+- `evalOnly`: while `eval` is enabled, the tool is left out of the model's top-level tools and bash tool commands and is callable only from eval cells as `tool.<name>(args)`; the eval tool lists it among the session tools cells can call. Without `eval` it is presented like any other tool.
 - `deferrable`, `readsSkillUris`, `strict`.
 - `approval`: defaults to `"exec"`; accepts a tier, a decision object, or a function of the arguments.
 - `mcpServerName`, `mcpToolName`, `legacyName`, `sourcePath`: discovery, approval, and provenance metadata.

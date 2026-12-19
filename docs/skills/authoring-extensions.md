@@ -196,7 +196,7 @@ pi.registerTool({
 });
 ```
 
-Tool definitions may also set `loadMode: "essential" | "discoverable"` (`"discoverable"` by default), `approval: "read" | "write" | "exec"` (`"exec"` by default), and `strict` for provider structured-output grammar behavior. Set `readsSkillUris: true` only for tools that can read skill instruction URLs; this capability allows the system prompt to expose discovered skills. `hidden` requires explicit tool selection; `defaultInactive` leaves activation to the extension's `setActiveTools()`.
+Tool definitions may also set `loadMode: "essential" | "discoverable"` (`"discoverable"` by default), `approval: "read" | "write" | "exec"` (`"exec"` by default), and `strict` for provider structured-output grammar behavior. Set `readsSkillUris: true` only for tools that can read skill instruction URLs; this capability allows the system prompt to expose discovered skills. `hidden` requires explicit tool selection; `defaultInactive` leaves activation to the extension's `setActiveTools()`. `evalOnly: true` keeps the tool off the model's tool list while `eval` is enabled, so only eval cells call it, as `tool.<name>(args)`.
 
 ## Subscribing to events
 

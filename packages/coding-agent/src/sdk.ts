@@ -201,6 +201,7 @@ import {
 } from "./mcp";
 import { elicitHandler } from "./mcp/elicitation";
 import { parseMCPToolName } from "./tools/details/mcp";
+import { isEvalOnlyTool } from "./eval/tool-bridge-policy";
 import { isEvalNamespaceTool, MCPEvalNamespaceCatalog } from "./mcp/eval-namespaces";
 import { namespacedMCPToolNames } from "./mcp/namespaces";
 import { mapPromptArguments } from "./mcp/prompt-args";
@@ -5317,12 +5318,17 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 				}),
 				mcpNamespaceThreshold(),
 			);
-			initialEvalBoundToolNames = initialToolNames.filter(
-				name => isEvalNamespaceTool(toolRegistry.get(name)) && (initialEvalExclusive || namespaced.has(name)),
-			);
+			initialEvalBoundToolNames = initialToolNames.filter(name => {
+				const tool = toolRegistry.get(name);
+				return (
+					isEvalOnlyTool(tool) || (isEvalNamespaceTool(tool) && (initialEvalExclusive || namespaced.has(name)))
+				);
+			});
 		}
 		const initialEvalBound = new Set(initialEvalBoundToolNames);
-		if (initialEvalExclusive) initialToolNames = initialToolNames.filter(name => !initialEvalBound.has(name));
+		initialToolNames = initialToolNames.filter(
+			name => !initialEvalBound.has(name) || !(initialEvalExclusive || isEvalOnlyTool(toolRegistry.get(name))),
+		);
 		// Partition the initial enabled set for the command transport. Tool instances
 		// remain in the canonical map; only presentation names move between layers.
 		// Tools run as commands inside the `bash` tool, so mounting engages only

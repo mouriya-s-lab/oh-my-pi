@@ -36,7 +36,7 @@ import type {
 	ToolInfo,
 } from "../extensibility/extensions";
 import { type EvalPreludeDefinition, evalPreludeSummary } from "../eval/preludes";
-import { isEvalBridgeToolCallable } from "../eval/tool-bridge-policy";
+import { isEvalBridgeToolCallable, isEvalOnlyTool } from "../eval/tool-bridge-policy";
 import { ExtensionToolWrapper } from "../extensibility/extensions/wrapper";
 import {
 	getActiveSkills,
@@ -1170,8 +1170,9 @@ export class SessionTools {
 			findHintVisible: this.getEnabledToolNames().includes("find"),
 			evalPreludes: this.#host.evalPreludes(),
 			sessionAgents: this.#host.sessionAgents(),
-			// Eval-bound tools stay callable by name; their namespaces advertise them.
-			evalToolNames: this.getEvalBridgeToolNames().filter(name => !this.#evalBoundNames.has(name)),
+			evalToolNames: this.getEvalBridgeToolNames().filter(
+				name => !this.#evalBoundNames.has(name) || !isEvalNamespaceTool(this.#toolRegistry.get(name)),
+			),
 			perCallModelAdvertisement: getPerCallModelAdvertisement(
 				this.#host.settings,
 				this.#host.model(),
@@ -1256,7 +1257,6 @@ export class SessionTools {
 		return [...(this.#toolCommands?.mountedNames ?? [])];
 	}
 
-	/** Enabled MCP tools presented as eval namespace methods (`mcp.evalNamespaces`); the SDK builds their preludes. */
 	getEvalBoundToolNames(): string[] {
 		return [...this.#evalBoundNames];
 	}
@@ -1854,14 +1854,17 @@ export class SessionTools {
 		const evalBound = new Set(
 			evalSelected
 				? selectedTools
-						.filter(({ name, tool }) => isEvalNamespaceTool(tool) && (exclusive || namespaced.has(name)))
+						.filter(
+							({ name, tool }) =>
+								isEvalOnlyTool(tool) || (isEvalNamespaceTool(tool) && (exclusive || namespaced.has(name))),
+						)
 						.map(({ name }) => name)
 				: [],
 		);
 		const mountEligible = selectedTools.filter(
 			({ name, tool }) =>
 				this.#toolCommands !== undefined &&
-				!(exclusive && evalBound.has(name)) &&
+				!(evalBound.has(name) && (exclusive || isEvalOnlyTool(tool))) &&
 				!isPresentationPinned(name) &&
 				isMountableAsToolCommand(tool),
 		);

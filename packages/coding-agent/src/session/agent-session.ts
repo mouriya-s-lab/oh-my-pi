@@ -9643,7 +9643,6 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 		return this.#tools.getEvalBridgeToolNames();
 	}
 
-	/** Enabled MCP tools presented as eval namespace methods (see {@link SessionTools.getEvalBoundToolNames}). */
 	getEvalBoundToolNames(): string[] {
 		return this.#tools.getEvalBoundToolNames();
 	}

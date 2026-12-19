@@ -285,12 +285,26 @@ type HookToolResult<T extends Shared.ToolResultEvent> = T extends Shared.ToolRes
 	? Omit<T, "isError"> & { isError?: boolean }
 	: never;
 
+export type AskToolResultEvent = HookToolResult<Shared.AskToolResultEvent>;
+export type AstEditToolResultEvent = HookToolResult<Shared.AstEditToolResultEvent>;
+export type AstGrepToolResultEvent = HookToolResult<Shared.AstGrepToolResultEvent>;
 export type BashToolResultEvent = HookToolResult<Shared.BashToolResultEvent>;
 export type CustomToolResultEvent = HookToolResult<Shared.CustomToolResultEvent>;
+export type DebugToolResultEvent = HookToolResult<Shared.DebugToolResultEvent>;
 export type EditToolResultEvent = HookToolResult<Shared.EditToolResultEvent>;
+export type EvalToolResultEvent = HookToolResult<Shared.EvalToolResultEvent>;
+export type FindToolResultEvent = HookToolResult<Shared.FindToolResultEvent>;
+export type GithubToolResultEvent = HookToolResult<Shared.GithubToolResultEvent>;
+export type GitlabToolResultEvent = HookToolResult<Shared.GitlabToolResultEvent>;
 export type GlobToolResultEvent = HookToolResult<Shared.GlobToolResultEvent>;
+export type GoalToolResultEvent = HookToolResult<Shared.GoalToolResultEvent>;
 export type GrepToolResultEvent = HookToolResult<Shared.GrepToolResultEvent>;
+export type LspToolResultEvent = HookToolResult<Shared.LspToolResultEvent>;
 export type ReadToolResultEvent = HookToolResult<Shared.ReadToolResultEvent>;
+export type RetainToolResultEvent = HookToolResult<Shared.RetainToolResultEvent>;
+export type TaskToolResultEvent = HookToolResult<Shared.TaskToolResultEvent>;
+export type TodoToolResultEvent = HookToolResult<Shared.TodoToolResultEvent>;
+export type WaitToolResultEvent = HookToolResult<Shared.WaitToolResultEvent>;
 export type WriteToolResultEvent = HookToolResult<Shared.WriteToolResultEvent>;
 export type ToolResultEvent = HookToolResult<Shared.ToolResultEvent>;
 

@@ -1932,13 +1932,27 @@ export type ToolCallEvent =
 	| CustomToolCallEvent;
 
 export type {
+	AskToolResultEvent,
+	AstEditToolResultEvent,
+	AstGrepToolResultEvent,
 	BashToolResultEvent,
 	CustomToolResultEvent,
+	DebugToolResultEvent,
 	EditToolResultEvent,
+	EvalToolResultEvent,
+	FindToolResultEvent,
+	GithubToolResultEvent,
+	GitlabToolResultEvent,
 	GlobToolResultEvent,
+	GoalToolResultEvent,
 	GrepToolResultEvent,
+	LspToolResultEvent,
 	ReadToolResultEvent,
+	RetainToolResultEvent,
+	TaskToolResultEvent,
+	TodoToolResultEvent,
 	ToolResultEvent,
+	WaitToolResultEvent,
 	WriteToolResultEvent,
 } from "../shared-events";
 

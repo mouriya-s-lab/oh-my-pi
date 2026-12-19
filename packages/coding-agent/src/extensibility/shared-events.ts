@@ -16,16 +16,28 @@ import { type AgentMessage, isNonBlankContext, joinAdditionalContext } from "@oh
 import type { CompactionPreparation, CompactionResult } from "@oh-my-pi/pi-agent-core/compaction";
 import type { AssistantRetryRecovery, ToolResultMessage, UserContentBlock } from "@oh-my-pi/pi-ai";
 import type { Rule } from "../capability/rule";
-import type { Goal } from "../tools/details/goal";
+import type { Goal, GoalToolDetails } from "../tools/details/goal";
 import type { GoalModeState } from "../goals/state";
 import type { BranchSummaryEntry, CompactionEntry, SessionEntry } from "../session/session-entries";
 import type { CacheWarmingAction, CacheWarmingRentMethod } from "../session/cache-warmer";
-import type { TodoItem } from "../tools/details/todo";
+import type { TaskToolDetails } from "../task/task-details";
+import type { TodoItem, TodoToolDetails } from "../tools/details/todo";
+import type { AskToolDetails } from "../tools/details/ask";
+import type { AstEditToolDetails } from "../tools/details/ast-edit";
+import type { AstGrepToolDetails } from "../tools/details/ast-grep";
 import type { BashToolDetails } from "../tools/details/bash";
+import type { DebugToolDetails } from "../tools/details/debug";
 import type { EditToolDetails } from "../tools/details/edit";
+import type { EvalToolDetails } from "../tools/details/eval";
+import type { FindToolDetails } from "../tools/details/find";
+import type { GhToolDetails } from "../tools/details/github";
+import type { GlToolDetails } from "../tools/details/gitlab";
 import type { GlobToolDetails } from "../tools/details/glob";
 import type { GrepToolDetails } from "../tools/details/grep";
+import type { LspToolDetails } from "../tools/details/lsp";
+import type { MemoryRetainDetails } from "../tools/details/memory";
 import type { ReadToolDetails } from "../tools/details/read";
+import type { CoordinationDetails } from "../tools/details/wait";
 
 // ============================================================================
 // Session Events
@@ -423,6 +435,76 @@ export interface GlobToolResultEvent extends ToolResultEventBase {
 	details: GlobToolDetails | undefined;
 }
 
+export interface AstGrepToolResultEvent extends ToolResultEventBase {
+	toolName: "ast_grep";
+	details: AstGrepToolDetails | undefined;
+}
+
+export interface AstEditToolResultEvent extends ToolResultEventBase {
+	toolName: "ast_edit";
+	details: AstEditToolDetails | undefined;
+}
+
+export interface AskToolResultEvent extends ToolResultEventBase {
+	toolName: "ask";
+	details: AskToolDetails | undefined;
+}
+
+export interface DebugToolResultEvent extends ToolResultEventBase {
+	toolName: "debug";
+	details: DebugToolDetails | undefined;
+}
+
+export interface EvalToolResultEvent extends ToolResultEventBase {
+	toolName: "eval";
+	details: EvalToolDetails | undefined;
+}
+
+export interface GithubToolResultEvent extends ToolResultEventBase {
+	toolName: "github";
+	details: GhToolDetails | undefined;
+}
+
+export interface GitlabToolResultEvent extends ToolResultEventBase {
+	toolName: "gitlab";
+	details: GlToolDetails | undefined;
+}
+
+export interface FindToolResultEvent extends ToolResultEventBase {
+	toolName: "find";
+	details: FindToolDetails | undefined;
+}
+
+export interface LspToolResultEvent extends ToolResultEventBase {
+	toolName: "lsp";
+	details: LspToolDetails | undefined;
+}
+
+export interface WaitToolResultEvent extends ToolResultEventBase {
+	toolName: "wait";
+	details: CoordinationDetails | undefined;
+}
+
+export interface TodoToolResultEvent extends ToolResultEventBase {
+	toolName: "todo";
+	details: TodoToolDetails | undefined;
+}
+
+export interface RetainToolResultEvent extends ToolResultEventBase {
+	toolName: "retain";
+	details: MemoryRetainDetails | undefined;
+}
+
+export interface GoalToolResultEvent extends ToolResultEventBase {
+	toolName: "goal";
+	details: GoalToolDetails | undefined;
+}
+
+export interface TaskToolResultEvent extends ToolResultEventBase {
+	toolName: "task";
+	details: TaskToolDetails | undefined;
+}
+
 /** Tool result event for custom/unknown tools */
 export interface CustomToolResultEvent extends ToolResultEventBase {
 	toolName: string;
@@ -440,6 +522,20 @@ export type ToolResultEvent =
 	| WriteToolResultEvent
 	| GrepToolResultEvent
 	| GlobToolResultEvent
+	| AstGrepToolResultEvent
+	| AstEditToolResultEvent
+	| AskToolResultEvent
+	| DebugToolResultEvent
+	| EvalToolResultEvent
+	| GithubToolResultEvent
+	| GitlabToolResultEvent
+	| FindToolResultEvent
+	| LspToolResultEvent
+	| WaitToolResultEvent
+	| TodoToolResultEvent
+	| RetainToolResultEvent
+	| GoalToolResultEvent
+	| TaskToolResultEvent
 	| CustomToolResultEvent;
 
 // ============================================================================
